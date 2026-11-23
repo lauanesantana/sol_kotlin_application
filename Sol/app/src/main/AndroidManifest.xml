@@ -29,6 +29,9 @@
             android:name=".VelhaActivity"
             android:exported="false" />
         <activity
+            android:name=".AvatarActivity"
+            android:exported="false" />
+        <activity
             android:name=".SequenciaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

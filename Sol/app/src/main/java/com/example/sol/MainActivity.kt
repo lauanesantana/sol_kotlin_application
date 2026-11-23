@@ -31,5 +31,15 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+        binding.btnAvatar.setOnClickListener {
+            val intent = Intent(this, AvatarActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+        //vai indicar no canto superior o avatr escolhido
+        val avatarEscolhido = AvatarAtual.imagem
+        if (avatarEscolhido != null) {
+            binding.imgCadAvatar.setImageResource(avatarEscolhido)
+        }
     }
 }
