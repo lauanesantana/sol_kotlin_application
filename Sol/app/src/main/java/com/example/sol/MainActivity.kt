@@ -3,6 +3,7 @@ package com.example.sol
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -36,10 +37,23 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+        binding.btnCadastro.setOnClickListener { abrirCadastro() }
+        binding.imgCadAvatar.setOnClickListener { abrirCadastro() }
+
         //vai indicar no canto superior o avatr escolhido
         val avatarEscolhido = AvatarAtual.imagem
         if (avatarEscolhido != null) {
             binding.imgCadAvatar.setImageResource(avatarEscolhido)
+        }
+    }
+
+    private fun abrirCadastro() {
+        if (UsuarioAtual.estaCadastrado()) {
+            Toast.makeText(this, "Olá, ${UsuarioAtual.nome}!", Toast.LENGTH_SHORT).show()
+        } else {
+            val intent = Intent(this, CadastroActivity::class.java)
+            startActivity(intent)
+            finish()
         }
     }
 }
