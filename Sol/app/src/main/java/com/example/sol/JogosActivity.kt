@@ -30,6 +30,12 @@ class JogosActivity : AppCompatActivity() {
             finish()
         }
 
+        binding.btnMemoria.setOnClickListener {
+            val intent = Intent(this, MemoriaActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+
         binding.btnVelha.setOnClickListener {
             val intent = Intent(this, VelhaActivity::class.java)
             startActivity(intent)
