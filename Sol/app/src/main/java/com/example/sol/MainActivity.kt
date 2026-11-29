@@ -8,11 +8,17 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.sol.data.AppDatabase
 import com.example.sol.databinding.ActivityMainBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var adapter: ArrayAdapter<String>
+    private lateinit var banco: AppDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,6 +32,8 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        banco = AppDatabase.getInstance(this)
 
         binding.btnJogos.setOnClickListener {
             val intent = Intent(this, JogosActivity::class.java)
@@ -48,12 +56,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun abrirCadastro() {
-        if (UsuarioAtual.estaCadastrado()) {
-            Toast.makeText(this, "Olá, ${UsuarioAtual.nome}!", Toast.LENGTH_SHORT).show()
-        } else {
-            val intent = Intent(this, CadastroActivity::class.java)
-            startActivity(intent)
-            finish()
+
+        lifecycleScope.launch(Dispatchers.IO){
+            val logado = banco.logadoDAO().buscar()
+            val usuario = if (logado != null) {
+                banco.usuarioDAO().buscaPorId(logado.idUsuario)
+            } else null
+
+            withContext(Dispatchers.Main){
+                if(usuario != null){
+                    Toast.makeText(this@MainActivity, "Olá, ${usuario.nome}!", Toast.LENGTH_SHORT).show()
+                } else {
+                    val intent = Intent(this@MainActivity, CadastroActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                }
+            }
         }
     }
 }

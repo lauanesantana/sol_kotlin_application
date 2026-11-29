@@ -5,17 +5,29 @@ import android.os.Bundle
 import android.os.Handler
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
+import com.example.sol.data.AppDatabase
+import com.example.sol.data.Memoria
 import com.example.sol.databinding.ActivityMemoriaBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MemoriaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMemoriaBinding
     private lateinit var adapter: CartaAdapter
     private lateinit var config: FaseConfig
+    private lateinit var banco: AppDatabase
+
+    private var idUsuario = -1
     private var fase = 1
     private var cartas = mutableListOf<Carta>()
     private var handler1 = Handler();
     private var atual: Int = 0
+    private var recorde: Int = 0
     private var primeira: Int? = null
     private var segunda: Int? = null
     private var bloqueado = false
@@ -27,6 +39,8 @@ class MemoriaActivity : AppCompatActivity() {
 
         binding = ActivityMemoriaBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        banco = AppDatabase.getInstance(this)
 
         fase = intent.getIntExtra("FASE", 1)
         config = getConfigFase(fase)   //aqui buscamos as colunas e as imagens da fase
@@ -57,6 +71,7 @@ class MemoriaActivity : AppCompatActivity() {
 
         atual = intent.getIntExtra("TEMPO", 0)
         iniciarTempo()
+        atualizarRecorde()
 
         binding.btnSair.setOnClickListener { msgSair() }
     }
@@ -142,6 +157,26 @@ class MemoriaActivity : AppCompatActivity() {
         }, 1000);
     }
 
+    private fun atualizarRecorde(){
+
+        lifecycleScope.launch(Dispatchers.IO){
+            val logado = banco.logadoDAO().buscar()
+
+            if(logado != null){
+                idUsuario = logado.idUsuario
+
+                val memoria = banco.memoriaDAO().buscar(idUsuario)
+                if(memoria != null){
+                    recorde = memoria.tempo
+                }
+            }
+
+            withContext(Dispatchers.Main){
+                binding.recorde1.text = "${recorde}s"
+            }
+        }
+    }
+
     private fun terminouFase(){
         handler1.removeCallbacksAndMessages(null)
 
@@ -155,14 +190,27 @@ class MemoriaActivity : AppCompatActivity() {
             finish()
 
         } else {
-            val msg = AlertDialog.Builder(this)
-            msg.setTitle("Você venceu, pequeno gênio!")
-            msg.setPositiveButton("Voltar ao menu") { _, _ ->
-                val intent = Intent(applicationContext, JogosActivity::class.java)
-                startActivity(intent)
-                finish()
+            msgFinal()
+        }
+    }
+
+    private fun msgFinal() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            if (idUsuario > 0 && (recorde == 0 || atual < recorde)) {
+                banco.memoriaDAO().salvar(Memoria(idUsuario = idUsuario, tempo = atual))
             }
-            msg.show()
+
+            withContext(Dispatchers.Main) {
+                val msg = AlertDialog.Builder(this@MemoriaActivity)
+                msg.setTitle("Você venceu, pequeno gênio!")
+                msg.setCancelable(false)
+                msg.setPositiveButton("Voltar ao menu") { _, _ ->
+                    val intent = Intent(applicationContext, JogosActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                }
+                msg.show()
+            }
         }
     }
 

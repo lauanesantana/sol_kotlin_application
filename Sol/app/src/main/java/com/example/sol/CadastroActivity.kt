@@ -9,19 +9,19 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.sol.data.AppDatabase
+import com.example.sol.data.Logado
+import com.example.sol.data.Usuario
+import com.example.sol.data.UsuarioDAO
 import com.example.sol.databinding.ActivityCadastroBinding
-
-// o usuário fica guardado só enquanto o app estiver aberto
-object UsuarioAtual {
-    var nome: String? = null
-    var email: String? = null
-    var senha: String? = null
-
-    fun estaCadastrado(): Boolean = nome != null
-}
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class CadastroActivity : AppCompatActivity() {
     private lateinit var binding: ActivityCadastroBinding
+    private lateinit var banco: AppDatabase
 
     private val especiais = listOf('!', '@', '$', '%', '¨', '&', '*', '_', '-', '#')
 
@@ -32,11 +32,7 @@ class CadastroActivity : AppCompatActivity() {
         binding = ActivityCadastroBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        banco = AppDatabase.getInstance(this)
 
         binding.btnCadastrar.setOnClickListener { cadastrarUsuario() }
 
@@ -83,11 +79,23 @@ class CadastroActivity : AppCompatActivity() {
         }
 
 
-        UsuarioAtual.nome = nome
-        UsuarioAtual.email = email
-        UsuarioAtual.senha = senha
+        lifecycleScope.launch(Dispatchers.IO){
+            val usuarioExiste = banco.usuarioDAO().buscaPorEmail(email)
 
-        msgCadastro()
+            if(usuarioExiste != null){
+                withContext(Dispatchers.Main){
+                    mostrarErro("Email já cadastrado!", "Já existe uma conta nesse email")
+                }
+                return@launch
+            }
+
+            val id = banco.usuarioDAO().insert(Usuario(nome = nome, email = email, senha = senha))
+            banco.logadoDAO().entrar(Logado(idUsuario = id.toInt()))
+
+            withContext((Dispatchers.Main)){
+                msgCadastro()
+            }
+        }
     }
 
     private fun mostrarErro(titulo: String, mensagem: String) {

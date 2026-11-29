@@ -11,14 +11,20 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.sol.data.AppDatabase
+import com.example.sol.data.Velha
 import com.example.sol.databinding.ActivityVelhaBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class VelhaActivity : AppCompatActivity() {
-
     private lateinit var binding: ActivityVelhaBinding
-
     private lateinit var casas: List<ImageView>
+    private lateinit var banco: AppDatabase
 
+    private var idUsuario = -1
     private val tabuleiro = IntArray(9)
 
     private var pontosJog = 0
@@ -44,6 +50,8 @@ class VelhaActivity : AppCompatActivity() {
         binding = ActivityVelhaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        banco = AppDatabase.getInstance(this)
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -63,6 +71,7 @@ class VelhaActivity : AppCompatActivity() {
         binding.btnReiniciar.setOnClickListener { reiniciarJogo() }
         binding.btnSair2.setOnClickListener { msgSair() }
 
+        carregarPlacar()
     }
 
     private fun jogarJogador(indice: Int) {
@@ -112,6 +121,42 @@ class VelhaActivity : AppCompatActivity() {
         }
     }
 
+    private fun carregarPlacar() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            val logado = banco.logadoDAO().buscar()
+
+            val placar = if (logado != null) {
+                banco.velhaDAO().buscar(logado.idUsuario)
+            } else null
+
+            withContext(Dispatchers.Main) {
+                if (logado != null) {
+                    idUsuario = logado.idUsuario
+                }
+                if (placar != null) {
+                    pontosJog = placar.pontosUsuario
+                    pontosApp = placar.pontosApp
+                    qntVelha = placar.qntVelha
+
+                    binding.pontoJogador.text = pontosJog.toString()
+                    binding.pontoApp.text = pontosApp.toString()
+                }
+            }
+        }
+    }
+
+    private fun salvarPlacar() {
+        if (idUsuario <= 0) {
+            return
+        }
+
+        val placar = Velha(idUsuario = idUsuario, pontosUsuario = pontosJog, pontosApp = pontosApp, qntVelha = qntVelha)
+
+        lifecycleScope.launch(Dispatchers.IO) {
+            banco.velhaDAO().salvar(placar)
+        }
+    }
+
     private fun verificarVencedor(): Int {
         for ((a, b, c) in combinacoes) {
             if (tabuleiro[a] != 0 && tabuleiro[a] == tabuleiro[b] && tabuleiro[b] == tabuleiro[c]) {
@@ -126,7 +171,7 @@ class VelhaActivity : AppCompatActivity() {
     private fun finalizarJogo() {
         jogoAcabou = true
         vezDoApp = false
-
+        salvarPlacar()
     }
 
     private fun reiniciarJogo() {

@@ -8,12 +8,25 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.sol.data.AppDatabase
+import com.example.sol.data.Memoria
+import com.example.sol.data.Sequencia
 import com.example.sol.databinding.ActivitySequenciaBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class SequenciaActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySequenciaBinding
+    private lateinit var banco: AppDatabase
+
+    private var idUsuario = -1
     private var fase = 1
     private var atual = 0
+    private var recorde: Int = 0
     private val opcoesCorretas = hashMapOf(1 to R.drawable.e, 2 to R.drawable.k, 3 to R.drawable.v, 4 to R.drawable.g, 5 to R.drawable.m)
     private val handler = Handler(Looper.getMainLooper())
 
@@ -24,13 +37,21 @@ class SequenciaActivity : AppCompatActivity() {
         binding = ActivitySequenciaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        banco = AppDatabase.getInstance(this)
+
         binding.btnSair3.setOnClickListener { msgSair() }
 
         atualizarFase()
         mudarOpcoes()
 
-        binding.recorde.text = "0s"
         iniciarTempo()
+        atualizarRecorde()
     }
 
     
@@ -43,6 +64,26 @@ class SequenciaActivity : AppCompatActivity() {
             }
         }
         handler.postDelayed(runnable, 1000)
+    }
+
+    private fun atualizarRecorde(){
+
+        lifecycleScope.launch(Dispatchers.IO){
+            val logado = banco.logadoDAO().buscar()
+
+            if(logado != null){
+                idUsuario = logado.idUsuario
+
+                val sequencia = banco.sequenciaDAO().buscar(idUsuario)
+                if(sequencia != null){
+                    recorde = sequencia.tempo
+                }
+            }
+
+            withContext(Dispatchers.Main){
+                binding.recorde.text = "${recorde}s"
+            }
+        }
     }
 
     private fun finalizar() {
@@ -162,14 +203,23 @@ class SequenciaActivity : AppCompatActivity() {
     }
 
     private fun msgFinal() {
-        val msg = AlertDialog.Builder(this)
-        msg.setTitle("Parabéns, você ganhou!!")
-        msg.setPositiveButton("Fechar") { _, _ ->
-            val intent = Intent(applicationContext, JogosActivity::class.java)
-            startActivity(intent)
-            finish()
+        lifecycleScope.launch(Dispatchers.IO) {
+            if (idUsuario > 0 && (recorde == 0 || atual < recorde)) {
+                banco.sequenciaDAO().salvar(Sequencia(idUsuario = idUsuario, tempo = atual))
+            }
+
+            withContext(Dispatchers.Main) {
+                val msg = AlertDialog.Builder(this@SequenciaActivity)
+                msg.setTitle("Você venceu, pequeno gênio!")
+                msg.setCancelable(false)
+                msg.setPositiveButton("Voltar ao menu") { _, _ ->
+                    val intent = Intent(applicationContext, JogosActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                }
+                msg.show()
+            }
         }
-        msg.show()
     }
 
     private fun msgSair() {
