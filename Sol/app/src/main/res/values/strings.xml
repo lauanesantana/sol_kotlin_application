@@ -1,3 +1,78 @@
 <resources>
-    <string name="app_name">Sol</string>
+    <string name="app_name">Sun</string>
+
+    <string name="main_subtitle">Let\'s play!</string>
+    <string name="button_games">Games</string>
+    <string name="button_avatars">Avatars</string>
+
+    <string name="title_games">Games</string>
+    <string name="subtitle_games">Learn while having fun!</string>
+    <string name="button_memory_game">Memory Game</string>
+    <string name="button_sequence">Complete the Sequence</string>
+    <string name="button_tic_tac_toe">Tic-Tac-Toe</string>
+
+    <string name="you_won_message">You won, little genius!</string>
+    <string name="return_button">Return</string>
+
+    <string name="quit_message">Do you really want to quit the game?</string>
+    <string name="negative_button">No</string>
+    <string name="positive_button">Yes</string>
+
+    <string name="got_it_message">You got it right!</string>
+    <string name="try_again_message">Try again</string>
+
+
+    <string name="memory_title_line1">Memory</string>
+    <string name="memory_title_line2">Game</string>
+    <string name="time_label">Time:</string>
+    <string name="record_label">Record:</string>
+
+    <string name="sequence_title_line1">Complete</string>
+    <string name="sequence_title_line2">the Sequence</string>
+    <string name="sequence_question">Which letter is missing?</string>
+    <string name="time_sequence">Time:</string>
+    <string name="record_sequence">Record:</string>
+
+    <string name="tic_tac_toe_title_line1">Tic-Tac-Toe</string>
+    <string name="tic_tac_toe_title_line2"></string>
+    <string name="player_label">Player:</string>
+    <string name="app_label">App:</string>
+    <string name="button_restart">Restart</string>
+
+    <string name="blocked_spot">You can\'t play there!</string>
+    <string name="not_your_turn">It\'s not your turn yet...</string>
+
+    <string name="player_won">You won!</string>
+    <string name="app_won">App won!</string>
+    <string name="draw">It\'s a draw!</string>
+
+    <string name="title_create_account">Create your \n account!</string>
+    <string name="username_label">Username:</string>
+    <string name="field_username">Your name</string>
+    <string name="email_label">Email:</string>
+    <string name="email_field">exemple@gmail.com</string>
+    <string name="password_label">Password:</string>
+    <string name="password_field">Your password</string>
+    <string name="password_rules" formatted="false">Minimum 8 characters, including an uppercase letter, a number and a symbol (! @ # $ % &amp; * _ -)</string>    <string name="button_sing_up">Sing Up</string>
+    <string name="login_label">Already have an account?</string>
+
+    <string name="error_invalid_name_title">Invalid name</string>
+    <string name="error_invalid_name_message">The \'name\' field contains numbers or is empty</string>
+    <string name="error_invalid_email_title">Invalid email</string>
+    <string name="error_invalid_email_message">The \'email\' field is empty or contains an invalid email</string>
+    <string name="error_weak_password_title">Strengthen your password</string>
+    <string name="error_password_length_message">The password must have at least 8 characters and no spaces</string>
+    <string name="error_password_special_message" formatted="false">Missing a special character (! @ # $ % &amp; * _ -)</string>
+    <string name="error_password_uppercase_message">Missing an uppercase letter</string>
+    <string name="error_password_digit_message">Missing at least one number</string>
+    <string name="error_email_taken_title">Email already registered!</string>
+    <string name="error_email_taken_message">There is already an account with this email</string>
+    <string name="signup_success_title">Account created successfully!</string>
+    <string name="close_button">Close</string>
+
+    <string name="title_avatars">Avatars</string>
+    <string name="subtitle_avatars">Choose your character!</string>
+    <string name="button_select">Select</string>
+
+
 </resources>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sol</string>
+    <string name="main_subtitle">Venha brincar!</string>
+    <string name="button_games">Jogos</string>
+    <string name="button_avatars">Avatares</string>
+
+    <string name="title_games">Jogos</string>
+    <string name="subtitle_games">Aprenda se divertindo!</string>
+    <string name="button_memory_game">Jogo da Memória</string>
+    <string name="button_sequence">Complete a sequência</string>
+    <string name="button_tic_tac_toe">Jogo da Velha</string>
+
+    <string name="you_won_message">Você venceu, pequeno gênio!</string>
+    <string name="return_button">Voltar ao menu</string>
+
+    <string name="quit_message">Deseja mesmo sair do jogo?</string>
+    <string name="negative_button">Não</string>
+    <string name="positive_button">Sim</string>
+
+    <string name="got_it_message">Você acertou!</string>
+    <string name="try_again_message">Tente novamente</string>
+
+    <string name="memory_title_line1">Jogo da</string>
+    <string name="memory_title_line2">Memória</string>
+    <string name="time_label">Tempo:</string>
+    <string name="record_label">Recorde:</string>
+
+    <string name="sequence_title_line1">Complete</string>
+    <string name="sequence_title_line2">a sequência</string>
+    <string name="sequence_question">Qual letra está faltando?</string>
+    <string name="time_sequence">Tempo:</string>
+    <string name="record_sequence">Recorde:</string>
+
+    <string name="tic_tac_toe_title_line1">Jogo da</string>
+    <string name="tic_tac_toe_title_line2">Velha</string>
+    <string name="player_label">Jogador:</string>
+    <string name="app_label">App:</string>
+    <string name="button_restart">Reiniciar</string>
+
+    <string name="blocked_spot">Não pode jogar aí!</string>
+    <string name="not_your_turn">Ainda não é sua vez...</string>
+
+    <string name="player_won">Você ganhou!</string>
+    <string name="app_won">App ganhou!</string>
+    <string name="draw">Deu velha!</string>
+
+    <string name="title_create_account">Faça seu \n cadastro!</string>
+    <string name="username_label">Nome do usuário:</string>
+    <string name="field_username">Seu nome</string>
+    <string name="email_label">Email:</string>
+    <string name="email_field">exemplo@gmail.com</string>
+    <string name="password_label">Senha:</string>
+    <string name="password_field">Sua senha</string>
+    <string name="password_rules"  formatted="false">Mínimo 8 caracteres, com letra maiúscula, número e símbolo (! @ # $ % &amp; * _ -)</string>
+    <string name="button_sing_up">Cadastrar</string>
+    <string name="login_label">Já possui conta?</string>
+
+    <string name="error_invalid_name_title">Nome inválido</string>
+    <string name="error_invalid_name_message">O campo \'nome\' contém números ou está vazio</string>
+    <string name="error_invalid_email_title">Email inválido</string>
+    <string name="error_invalid_email_message">O campo \'email\' está vazio ou contém um email inválido</string>
+    <string name="error_weak_password_title">Reforce sua senha</string>
+    <string name="error_password_length_message">A senha precisa ter ao menos 8 caracteres e nenhum espaço</string>
+    <string name="error_password_special_message" formatted="false">Falta um caractere especial (! @ # $ % &amp; * _ -)</string>
+    <string name="error_password_uppercase_message">Falta uma letra maiúscula</string>
+    <string name="error_password_digit_message">Falta pelo menos um número</string>
+    <string name="error_email_taken_title">Email já cadastrado!</string>
+    <string name="error_email_taken_message">Já existe uma conta nesse email</string>
+    <string name="signup_success_title">Cadastro realizado com sucesso!</string>
+    <string name="close_button">Fechar</string>
+
+    <string name="title_avatars">Avatares</string>
+    <string name="subtitle_avatars">Escolha seu personagem!</string>
+    <string name="button_select">Selecionar</string>
+
+
+</resources>

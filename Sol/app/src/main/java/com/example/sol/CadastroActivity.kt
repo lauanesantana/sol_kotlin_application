@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Patterns
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -51,30 +52,30 @@ class CadastroActivity : AppCompatActivity() {
 
         //regrinhas
         if (nome.isEmpty() || nome.any { it.isDigit() }) {
-            mostrarErro("Nome inválido", "O campo 'nome' contém números ou está vazio")
+            mostrarErro(R.string.error_invalid_name_title, R.string.error_invalid_name_message)
             return
         }
 
         if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            mostrarErro("Email inválido", "O campo 'email' está vazio ou contém um email inválido")
+            mostrarErro(R.string.error_invalid_email_title, R.string.error_invalid_email_message)
             return
         }
 
 
         if (senha.length < 8 || senha.contains(" ")) {
-            mostrarErro("Reforce sua senha", "A senha precisa ter ao menos 8 caracteres e nenhum espaço")
+            mostrarErro(R.string.error_weak_password_title, R.string.error_password_length_message)
             return
         }
         if (senha.none { it in especiais }) {
-            mostrarErro("Reforce sua senha", "Falta um caractere especial (! @ # $ % & * _ -)")
+            mostrarErro(R.string.error_weak_password_title, R.string.error_password_special_message)
             return
         }
         if (senha.none { it.isUpperCase() }) {
-            mostrarErro("Reforce sua senha", "Falta uma letra maiúscula")
+            mostrarErro(R.string.error_weak_password_title, R.string.error_password_uppercase_message)
             return
         }
         if (senha.none { it.isDigit() }) {
-            mostrarErro("Reforce sua senha", "Falta pelo menos um número")
+            mostrarErro(R.string.error_weak_password_title, R.string.error_password_digit_message)
             return
         }
 
@@ -84,7 +85,7 @@ class CadastroActivity : AppCompatActivity() {
 
             if(usuarioExiste != null){
                 withContext(Dispatchers.Main){
-                    mostrarErro("Email já cadastrado!", "Já existe uma conta nesse email")
+                    mostrarErro(R.string.error_email_taken_title, R.string.error_email_taken_message)
                 }
                 return@launch
             }
@@ -98,11 +99,11 @@ class CadastroActivity : AppCompatActivity() {
         }
     }
 
-    private fun mostrarErro(titulo: String, mensagem: String) {
+    private fun mostrarErro(@StringRes titulo: Int, @StringRes mensagem: Int) {
         val msg = AlertDialog.Builder(this)
         msg.setTitle(titulo)
         msg.setMessage(mensagem)
-        msg.setNegativeButton("Fechar") { dialog, _ ->
+        msg.setNegativeButton(R.string.close_button) { dialog, _ ->
             dialog.dismiss()
         }
         msg.show()
@@ -110,9 +111,9 @@ class CadastroActivity : AppCompatActivity() {
 
     private fun msgCadastro() {
         val msg = AlertDialog.Builder(this)
-        msg.setTitle("Cadastro realizado com sucesso!!")
+        msg.setTitle(R.string.signup_success_title)
         msg.setCancelable(false)
-        msg.setPositiveButton("Fechar") { _, _ ->
+        msg.setPositiveButton(R.string.close_button) { _, _ ->
             voltarInicio()
         }
         msg.show()

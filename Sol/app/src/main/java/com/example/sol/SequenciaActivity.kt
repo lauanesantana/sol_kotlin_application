@@ -109,7 +109,7 @@ class SequenciaActivity : AppCompatActivity() {
         val letraCorreta = opcoesCorretas[fase]
 
         if (letraEscolhida == letraCorreta) {
-            Toast.makeText(this, "Você acertou", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.got_it_message, Toast.LENGTH_SHORT).show()
             fase++
             if (fase <= 5) {
                 atualizarFase()
@@ -118,7 +118,7 @@ class SequenciaActivity : AppCompatActivity() {
                 msgFinal()
             }
         } else {
-            Toast.makeText(this, "Tente novamente!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.try_again_message, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -210,9 +210,9 @@ class SequenciaActivity : AppCompatActivity() {
 
             withContext(Dispatchers.Main) {
                 val msg = AlertDialog.Builder(this@SequenciaActivity)
-                msg.setTitle("Você venceu, pequeno gênio!")
+                msg.setTitle(R.string.you_won_message)
                 msg.setCancelable(false)
-                msg.setPositiveButton("Voltar ao menu") { _, _ ->
+                msg.setPositiveButton(R.string.return_button) { _, _ ->
                     val intent = Intent(applicationContext, JogosActivity::class.java)
                     startActivity(intent)
                     finish()
@@ -224,11 +224,11 @@ class SequenciaActivity : AppCompatActivity() {
 
     private fun msgSair() {
         val msg = AlertDialog.Builder(this)
-        msg.setTitle("Deseja mesmo sair do jogo?")
-        msg.setNegativeButton("Não") { dialog, _ ->
+        msg.setTitle(R.string.quit_message)
+        msg.setNegativeButton(R.string.negative_button) { dialog, _ ->
             dialog.dismiss()
         }
-        msg.setPositiveButton("Sim") { _, _ ->
+        msg.setPositiveButton(R.string.positive_button) { _, _ ->
             val intent = Intent(applicationContext, JogosActivity::class.java)
             startActivity(intent)
             finish()

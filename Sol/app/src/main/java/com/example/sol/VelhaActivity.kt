@@ -7,6 +7,7 @@ import android.os.Looper
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -77,19 +78,19 @@ class VelhaActivity : AppCompatActivity() {
     private fun jogarJogador(indice: Int) {
         when {
             jogoAcabou -> return
-            tabuleiro[indice] != 0 -> toast("Não pode jogar aí!")
-            vezDoApp -> toast("Ainda não é sua vez...")
+            tabuleiro[indice] != 0 -> toast(R.string.blocked_spot)
+            vezDoApp -> toast(R.string.not_your_turn)
             else -> {
                 casas[indice].setImageResource(R.drawable.xis)
                 tabuleiro[indice] = 1
 
                 if (verificarVencedor() == 1) {
-                    toast("Você ganhou!")
+                    toast(R.string.player_won)
                     pontosJog++
                     binding.pontoJogador.text = pontosJog.toString()
                     finalizarJogo()
                 } else if (deuVelha()) {
-                    toast("Deu velha!")
+                    toast(R.string.draw)
                     qntVelha++
                     finalizarJogo()
                 } else {
@@ -110,12 +111,12 @@ class VelhaActivity : AppCompatActivity() {
         vezDoApp = false
 
         if (verificarVencedor() == 2) {
-            toast("App ganhou!")
+            toast(R.string.app_won)
             pontosApp++
             binding.pontoApp.text = pontosApp.toString()
             finalizarJogo()
         } else if (deuVelha()) {
-            toast("Deu velha!")
+            toast(R.string.draw)
             qntVelha++
             finalizarJogo()
         }
@@ -185,16 +186,16 @@ class VelhaActivity : AppCompatActivity() {
 
     private fun msgSair() {
         AlertDialog.Builder(this)
-            .setTitle("Deseja mesmo sair do jogo?")
-            .setNegativeButton("Não") { dialog, _ -> dialog.dismiss() }
-            .setPositiveButton("Sim") { _, _ ->
+            .setTitle(R.string.quit_message)
+            .setNegativeButton(R.string.negative_button) { dialog, _ -> dialog.dismiss() }
+            .setPositiveButton(R.string.positive_button) { _, _ ->
                 startActivity(Intent(this, JogosActivity::class.java))
                 finish()
             }
             .show()
     }
 
-    private fun toast(msg: String) {
+    private fun toast(@StringRes msg: Int) {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
     }
 

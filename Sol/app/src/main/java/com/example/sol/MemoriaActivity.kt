@@ -202,9 +202,9 @@ class MemoriaActivity : AppCompatActivity() {
 
             withContext(Dispatchers.Main) {
                 val msg = AlertDialog.Builder(this@MemoriaActivity)
-                msg.setTitle("Você venceu, pequeno gênio!")
+                msg.setTitle(R.string.you_won_message)
                 msg.setCancelable(false)
-                msg.setPositiveButton("Voltar ao menu") { _, _ ->
+                msg.setPositiveButton(R.string.return_button) { _, _ ->
                     val intent = Intent(applicationContext, JogosActivity::class.java)
                     startActivity(intent)
                     finish()
@@ -216,11 +216,11 @@ class MemoriaActivity : AppCompatActivity() {
 
     private fun msgSair() {
         val msg = AlertDialog.Builder(this)
-        msg.setTitle("Deseja mesmo sair do jogo?")
-        msg.setNegativeButton("Não") { dialog, _ ->
+        msg.setTitle(R.string.quit_message)
+        msg.setNegativeButton(R.string.negative_button) { dialog, _ ->
             dialog.dismiss()
         }
-        msg.setPositiveButton("Sim") { _, _ ->
+        msg.setPositiveButton(R.string.positive_button) { _, _ ->
             val intent = Intent(applicationContext, JogosActivity::class.java)
             startActivity(intent)
             finish()
