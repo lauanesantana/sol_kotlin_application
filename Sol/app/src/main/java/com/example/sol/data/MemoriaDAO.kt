@@ -13,4 +13,7 @@ interface MemoriaDAO {
 
     @Query("select * from memoria where idUsuario = :idUsuario")
     suspend fun buscar(idUsuario: Int): Memoria?
+
+    @Query("delete from memoria where idUsuario = :idUsuario")
+    suspend fun excluir(idUsuario: Int)
 }

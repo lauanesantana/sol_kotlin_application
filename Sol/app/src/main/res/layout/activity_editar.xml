@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cor_fundo"
+    tools:context=".EditarActivity">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="32dp">
+
+            <ImageButton
+                android:id="@+id/btnVoltarEdicao"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="12dp"
+                android:background="@color/cor_fundo"
+                android:contentDescription="@string/desc_close"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@android:drawable/ic_delete"
+                app:tint="@color/cor_icone" />
+
+            <TextView
+                android:id="@+id/tituloEdicao"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="32dp"
+                android:layout_marginTop="64dp"
+                android:fontFamily="@font/coiny"
+                android:text="@string/title_edit_data"
+                android:textColor="@color/cor_titulo"
+                android:textSize="36sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Nome -->
+            <TextView
+                android:id="@+id/lblNomeEdicao"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:fontFamily="@font/coiny"
+                android:text="@string/username_label"
+                android:textColor="@color/cor_titulo"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeEdicao"
+                app:layout_constraintTop_toBottomOf="@+id/tituloEdicao" />
+
+            <EditText
+                android:id="@+id/txtNomeEdicao"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="32dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="32dp"
+                android:backgroundTint="@color/cor_linha_campo"
+                android:fontFamily="@font/coming_soon"
+                android:hint="@string/field_username"
+                android:inputType="textPersonName"
+                android:textColor="@color/cor_texto_campo"
+                android:textColorHint="@color/cor_hint"
+                android:textSize="18sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/lblNomeEdicao" />
+
+            <!-- Email -->
+            <TextView
+                android:id="@+id/lblEmailEdicao"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/coiny"
+                android:text="@string/email_label"
+                android:textColor="@color/cor_titulo"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeEdicao"
+                app:layout_constraintTop_toBottomOf="@+id/txtNomeEdicao" />
+
+            <EditText
+                android:id="@+id/txtEmailEdicao"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="@color/cor_linha_campo"
+                android:fontFamily="@font/coming_soon"
+                android:hint="@string/email_field"
+                android:inputType="textEmailAddress"
+                android:textColor="@color/cor_texto_campo"
+                android:textColorHint="@color/cor_hint"
+                android:textSize="18sp"
+                app:layout_constraintEnd_toEndOf="@+id/txtNomeEdicao"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeEdicao"
+                app:layout_constraintTop_toBottomOf="@+id/lblEmailEdicao" />
+
+            <!-- Nova senha (opcional) -->
+            <TextView
+                android:id="@+id/lblNovaSenha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/coiny"
+                android:text="@string/new_password_label"
+                android:textColor="@color/cor_titulo"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeEdicao"
+                app:layout_constraintTop_toBottomOf="@+id/txtEmailEdicao" />
+
+            <EditText
+                android:id="@+id/txtNovaSenha"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="@color/cor_linha_campo"
+                android:fontFamily="@font/coming_soon"
+                android:hint="@string/new_password_field"
+                android:inputType="textPassword"
+                android:textColor="@color/cor_texto_campo"
+                android:textColorHint="@color/cor_hint"
+                android:textSize="18sp"
+                app:layout_constraintEnd_toEndOf="@+id/txtNomeEdicao"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeEdicao"
+                app:layout_constraintTop_toBottomOf="@+id/lblNovaSenha" />
+
+            <TextView
+                android:id="@+id/lblConfirmaSenha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/coiny"
+                android:text="@string/confirm_password_label"
+                android:textColor="@color/cor_titulo"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeEdicao"
+                app:layout_constraintTop_toBottomOf="@+id/txtNovaSenha" />
+
+            <EditText
+                android:id="@+id/txtConfirmaSenha"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="@color/cor_linha_campo"
+                android:fontFamily="@font/coming_soon"
+                android:hint="@string/confirm_password_field"
+                android:inputType="textPassword"
+                android:textColor="@color/cor_texto_campo"
+                android:textColorHint="@color/cor_hint"
+                android:textSize="18sp"
+                app:layout_constraintEnd_toEndOf="@+id/txtNomeEdicao"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeEdicao"
+                app:layout_constraintTop_toBottomOf="@+id/lblConfirmaSenha" />
+
+            <TextView
+                android:id="@+id/dicaSenhaEdicao"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/coming_soon"
+                android:text="@string/password_rules"
+                android:textColor="@color/cor_subtitulo"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="@+id/txtNomeEdicao"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeEdicao"
+                app:layout_constraintTop_toBottomOf="@+id/txtConfirmaSenha" />
+
+            <Button
+                android:id="@+id/btnSalvarEdicao"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:fontFamily="@font/coming_soon"
+                android:paddingStart="28dp"
+                android:paddingEnd="28dp"
+                android:text="@string/button_save_changes"
+                android:textColor="@color/cor_texto_botao"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/cor_botao"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/dicaSenhaEdicao" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

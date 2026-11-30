@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#E8DEBC"
+    android:background="@color/cor_fundo"
     tools:context=".JogosActivity">
 
     <ImageView
@@ -16,6 +16,7 @@
         app:layout_constraintHorizontal_bias="0.44"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/cor_cabecalho"
         app:srcCompat="@drawable/viewjogos" />
 
     <TextView
@@ -27,7 +28,7 @@
         android:fontFamily="@font/coiny"
         android:text="@string/title_games"
         android:textAlignment="center"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="48sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
@@ -39,7 +40,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/coming_soon"
         android:text="@string/subtitle_games"
-        android:textColor="#503622"
+        android:textColor="@color/cor_subtitulo"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -66,10 +67,10 @@
         android:fontFamily="@font/coming_soon"
         android:text="@string/button_memory_game"
         android:textAlignment="center"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="20sp"
         android:textStyle="bold"
-        app:backgroundTint="#E0D39F"
+        app:backgroundTint="@color/cor_botao_jogo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageView6" />
 
@@ -82,10 +83,10 @@
         android:fontFamily="@font/coming_soon"
         android:text="@string/button_tic_tac_toe"
         android:textAlignment="center"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="20sp"
         android:textStyle="bold"
-        app:backgroundTint="#E0D39F"
+        app:backgroundTint="@color/cor_botao_jogo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnMemoria" />
 
@@ -98,10 +99,10 @@
         android:fontFamily="@font/coming_soon"
         android:text="@string/button_sequence"
         android:textAlignment="center"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="20sp"
         android:textStyle="bold"
-        app:backgroundTint="#E0D39F"
+        app:backgroundTint="@color/cor_botao_jogo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnVelha" />
 
@@ -127,7 +128,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:titleTextColor="#E0D39F" />
+        app:titleTextColor="@color/cor_botao_jogo" />
 
     <ImageView
         android:id="@+id/imageView4"
@@ -157,8 +158,8 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginBottom="16dp"
-        android:background="#E8DEBC"
-        app:tint="#191107"
+        android:background="@color/cor_fundo"
+        app:tint="@color/cor_icone_voltar"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:srcCompat="@android:drawable/ic_menu_revert" />

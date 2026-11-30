@@ -65,7 +65,9 @@ class MainActivity : AppCompatActivity() {
 
             withContext(Dispatchers.Main){
                 if(usuario != null){
-                    Toast.makeText(this@MainActivity, "Olá, ${usuario.nome}!", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this@MainActivity, PerfilActivity::class.java)
+                    startActivity(intent)
+                    finish()
                 } else {
                     val intent = Intent(this@MainActivity, CadastroActivity::class.java)
                     startActivity(intent)

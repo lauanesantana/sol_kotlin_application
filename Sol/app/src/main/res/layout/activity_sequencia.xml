@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#E8DEBC"
+    android:background="@color/cor_fundo"
     tools:context=".SequenciaActivity">
 
     <TextView
@@ -16,7 +16,7 @@
         android:layout_marginTop="16dp"
         android:fontFamily="@font/coiny"
         android:text="@string/sequence_title_line1"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="43sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -28,7 +28,7 @@
         android:layout_marginTop="84dp"
         android:fontFamily="@font/coiny"
         android:text="@string/sequence_title_line2"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="43sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.313"
@@ -51,8 +51,8 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginBottom="16dp"
-        android:background="#E7DDBB"
-        android:tint="#674F31"
+        android:background="@color/cor_fundo"
+        android:tint="@color/cor_icone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/opcao1"
@@ -67,7 +67,7 @@
         android:layout_marginTop="44dp"
         android:fontFamily="@font/coiny"
         android:text="@string/sequence_question"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="20sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/letra4" />
@@ -173,7 +173,7 @@
         android:layout_marginBottom="4dp"
         android:fontFamily="@font/coiny"
         android:text="0s"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="20sp"
         app:layout_constraintBottom_toTopOf="@+id/recorde"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -186,7 +186,7 @@
         android:layout_marginBottom="25dp"
         android:fontFamily="@font/coiny"
         android:text="0s"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -199,7 +199,7 @@
         android:layout_marginBottom="4dp"
         android:fontFamily="@font/coiny"
         android:text="@string/time_sequence"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="20sp"
         app:layout_constraintBottom_toTopOf="@+id/lblRecorde"
         app:layout_constraintEnd_toStartOf="@+id/tempo" />
@@ -212,7 +212,7 @@
         android:layout_marginBottom="25dp"
         android:fontFamily="@font/coiny"
         android:text="@string/record_sequence"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/recorde" />

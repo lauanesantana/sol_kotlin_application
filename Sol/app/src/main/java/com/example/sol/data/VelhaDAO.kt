@@ -13,4 +13,7 @@ interface VelhaDAO {
 
     @Query("select * from velha where idUsuario = :idUsuario")
     suspend fun buscar(idUsuario: Int): Velha?
+
+    @Query("delete from velha where idUsuario = :idUsuario")
+    suspend fun excluir(idUsuario: Int)
 }

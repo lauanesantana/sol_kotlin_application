@@ -50,10 +50,10 @@
     <string name="username_label">Username:</string>
     <string name="field_username">Your name</string>
     <string name="email_label">Email:</string>
-    <string name="email_field">exemple@gmail.com</string>
+    <string name="email_field">example@gmail.com</string>
     <string name="password_label">Password:</string>
     <string name="password_field">Your password</string>
-    <string name="password_rules" formatted="false">Minimum 8 characters, including an uppercase letter, a number and a symbol (! @ # $ % &amp; * _ -)</string>    <string name="button_sing_up">Sing Up</string>
+    <string name="password_rules" formatted="false">Minimum 8 characters, including an uppercase letter, a number and a symbol (! @ # $ % &amp; * _ -)</string>    <string name="button_sing_up">Sign Up</string>
     <string name="login_label">Already have an account?</string>
 
     <string name="error_invalid_name_title">Invalid name</string>
@@ -74,5 +74,46 @@
     <string name="subtitle_avatars">Choose your character!</string>
     <string name="button_select">Select</string>
 
+
+
+    <!-- Login -->
+    <string name="title_login">Good to see\nyou again!</string>
+    <string name="button_login">Log in</string>
+    <string name="signup_link">Don\'t have an account? Sign up</string>
+    <string name="error_empty_fields_title">Empty fields</string>
+    <string name="error_empty_fields_message">Fill in the email and the password</string>
+    <string name="error_login_title">Could not log in</string>
+    <string name="error_login_message">Incorrect email or password</string>
+
+    <!-- Perfil -->
+    <string name="title_profile">My profile</string>
+    <string name="subtitle_profile">Parent area</string>
+    <string name="button_edit_data">Edit details</string>
+    <string name="button_logout">Log out</string>
+    <string name="button_delete_account">Delete account</string>
+    <string name="logout_message">Do you really want to log out?</string>
+    <string name="logout_confirm">Log out</string>
+    <string name="delete_account_title">Delete account?</string>
+    <string name="delete_account_message">Your account and all records will be deleted. This cannot be undone.</string>
+    <string name="cancel_button">Cancel</string>
+    <string name="delete_button">Delete</string>
+    <string name="account_deleted">Account deleted</string>
+
+    <!-- Editar dados -->
+    <string name="title_edit_data">Edit details</string>
+    <string name="new_password_label">New password:</string>
+    <string name="new_password_field">Leave empty to keep it</string>
+    <string name="confirm_password_label">Confirm new password:</string>
+    <string name="confirm_password_field">Repeat the new password</string>
+    <string name="button_save_changes">Save changes</string>
+    <string name="error_password_mismatch_title">Passwords don\'t match</string>
+    <string name="error_password_mismatch_message">The confirmation is not the same as the new password</string>
+    <string name="update_success_title">Details updated successfully!</string>
+
+    <!-- Descrições de imagens e botões (acessibilidade) -->
+    <string name="desc_close">Close</string>
+    <string name="desc_back">Back</string>
+    <string name="desc_sun">Sun</string>
+    <string name="desc_avatar">Avatar</string>
 
 </resources>

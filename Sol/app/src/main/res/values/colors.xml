@@ -2,4 +2,25 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="cor_fundo">#E8DEBC</color>
+    <color name="cor_cabecalho">#E1D4A0</color>
+    <color name="cor_cabecalho_inicio">#DCB57A</color>
+    <color name="cor_titulo">#674F31</color>
+    <color name="cor_titulo_sol">#7A5F3E</color>
+    <color name="cor_subtitulo">#503622</color>
+    <color name="cor_texto_campo">#302517</color>
+    <color name="cor_hint">#9C8A6E</color>
+    <color name="cor_linha_campo">#674F31</color>
+    <color name="cor_botao">#674F31</color>
+    <color name="cor_texto_botao">#FFFFFF</color>
+    <color name="cor_botao_claro">#DCB57A</color>
+    <color name="cor_texto_botao_claro">#302517</color>
+    <color name="cor_botao_jogo">#E0D39F</color>
+    <color name="cor_botao_reiniciar">#655741</color>
+    <color name="cor_icone">#674F31</color>
+    <color name="cor_icone_voltar">#191107</color>
+    <color name="cor_perigo">#A23B2A</color>
+    <color name="cor_texto_placar">#3A2A18</color>
+    <color name="cor_texto_tempo">#6D5638</color>
 </resources>

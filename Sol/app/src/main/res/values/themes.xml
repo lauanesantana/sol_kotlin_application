@@ -1,8 +1,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.Sol" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- As cores vêm do colors.xml (claro) e do values-night/colors.xml (escuro) -->
+        <item name="colorPrimary">@color/cor_botao</item>
+        <item name="colorOnPrimary">@color/cor_texto_botao</item>
+        <item name="android:windowBackground">@color/cor_fundo</item>
+        <item name="colorSurface">@color/cor_fundo</item>
+        <item name="colorOnSurface">@color/cor_titulo</item>
     </style>
 
     <style name="Theme.Sol" parent="Base.Theme.Sol" />

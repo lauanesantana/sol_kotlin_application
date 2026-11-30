@@ -5,14 +5,14 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#E8DEBC"
+    android:background="@color/cor_fundo"
     tools:context=".AvatarActivity">
 
     <View
         android:id="@+id/cabecalhoAvatar"
         android:layout_width="0dp"
         android:layout_height="170dp"
-        android:background="#E1D4A0"
+        android:background="@color/cor_cabecalho"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -25,7 +25,7 @@
         android:layout_marginTop="35dp"
         android:fontFamily="@font/coiny"
         android:text="@string/title_avatars"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="48sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
@@ -38,7 +38,7 @@
         android:layout_marginStart="30dp"
         android:fontFamily="@font/coming_soon"
         android:text="@string/subtitle_avatars"
-        android:textColor="#503622"
+        android:textColor="@color/cor_subtitulo"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
@@ -71,7 +71,7 @@
         android:layout_width="56dp"
         android:layout_height="56dp"
         android:layout_marginStart="12dp"
-        android:background="#E8DEBC"
+        android:background="@color/cor_fundo"
         android:contentDescription="Avatar anterior"
         android:rotationY="180"
         android:scaleType="fitCenter"
@@ -79,21 +79,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/avatarGrande"
         app:srcCompat="@android:drawable/ic_media_play"
-        app:tint="#674F31" />
+        app:tint="@color/cor_icone" />
 
     <ImageButton
         android:id="@+id/btnProximo"
         android:layout_width="56dp"
         android:layout_height="56dp"
         android:layout_marginEnd="12dp"
-        android:background="#E8DEBC"
+        android:background="@color/cor_fundo"
         android:contentDescription="Próximo avatar"
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="@+id/avatarGrande"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/avatarGrande"
         app:srcCompat="@android:drawable/ic_media_play"
-        app:tint="#674F31" />
+        app:tint="@color/cor_icone" />
 
     <TextView
         android:id="@+id/nomeAvatar"
@@ -102,7 +102,7 @@
         android:layout_marginTop="16dp"
         android:fontFamily="@font/coiny"
         android:text="Músico"
-        android:textColor="#674F31"
+        android:textColor="@color/cor_titulo"
         android:textSize="28sp"
         app:layout_constraintBottom_toTopOf="@+id/contador"
         app:layout_constraintEnd_toEndOf="parent"
@@ -115,7 +115,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/coming_soon"
         android:text="1 / 17"
-        android:textColor="#503622"
+        android:textColor="@color/cor_subtitulo"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/btnSelecionar"
@@ -129,12 +129,12 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginBottom="16dp"
-        android:background="#E8DEBC"
+        android:background="@color/cor_fundo"
         android:contentDescription="Voltar"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:srcCompat="@android:drawable/ic_menu_revert"
-        app:tint="#191107" />
+        app:tint="@color/cor_icone_voltar" />
 
     <Button
         android:id="@+id/btnSelecionar"
@@ -146,10 +146,10 @@
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
         android:text="@string/button_select"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/cor_texto_botao"
         android:textSize="20sp"
         android:textStyle="bold"
-        app:backgroundTint="#674F31"
+        app:backgroundTint="@color/cor_botao"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

@@ -75,4 +75,45 @@
     <string name="button_select">Selecionar</string>
 
 
+
+    <!-- Login -->
+    <string name="title_login">Que bom te\nver de novo!</string>
+    <string name="button_login">Entrar</string>
+    <string name="signup_link">Não tem conta? Cadastre-se</string>
+    <string name="error_empty_fields_title">Campos vazios</string>
+    <string name="error_empty_fields_message">Preencha o email e a senha</string>
+    <string name="error_login_title">Não foi possível entrar</string>
+    <string name="error_login_message">Email ou senha incorretos</string>
+
+    <!-- Perfil -->
+    <string name="title_profile">Meu perfil</string>
+    <string name="subtitle_profile">Área do responsável</string>
+    <string name="button_edit_data">Editar dados</string>
+    <string name="button_logout">Sair da conta</string>
+    <string name="button_delete_account">Excluir conta</string>
+    <string name="logout_message">Deseja mesmo sair da sua conta?</string>
+    <string name="logout_confirm">Sair</string>
+    <string name="delete_account_title">Excluir conta?</string>
+    <string name="delete_account_message">Sua conta e todos os recordes serão apagados. Essa ação não pode ser desfeita.</string>
+    <string name="cancel_button">Cancelar</string>
+    <string name="delete_button">Excluir</string>
+    <string name="account_deleted">Conta excluída</string>
+
+    <!-- Editar dados -->
+    <string name="title_edit_data">Editar dados</string>
+    <string name="new_password_label">Nova senha:</string>
+    <string name="new_password_field">Deixe vazio para manter</string>
+    <string name="confirm_password_label">Confirmar nova senha:</string>
+    <string name="confirm_password_field">Repita a nova senha</string>
+    <string name="button_save_changes">Salvar alterações</string>
+    <string name="error_password_mismatch_title">Senhas diferentes</string>
+    <string name="error_password_mismatch_message">A confirmação não é igual à nova senha</string>
+    <string name="update_success_title">Dados atualizados com sucesso!</string>
+
+    <!-- Descrições de imagens e botões (acessibilidade) -->
+    <string name="desc_close">Fechar</string>
+    <string name="desc_back">Voltar</string>
+    <string name="desc_sun">Sol</string>
+    <string name="desc_avatar">Avatar</string>
+
 </resources>

@@ -13,4 +13,7 @@ interface SequenciaDAO {
 
     @Query("select * from sequencia where idUsuario = :idUsuario")
     suspend fun buscar(idUsuario: Int): Sequencia?
+
+    @Query("delete from sequencia where idUsuario = :idUsuario")
+    suspend fun excluir(idUsuario: Int)
 }

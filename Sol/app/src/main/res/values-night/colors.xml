@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema escuro do Sol: "Sol à noite" (roxo do protótipo + destaques em amarelo) -->
+    <color name="cor_fundo">#1E1730</color>
+    <color name="cor_cabecalho">#2B2145</color>
+    <color name="cor_cabecalho_inicio">#3E3160</color>
+    <color name="cor_titulo">#F2E3C2</color>
+    <color name="cor_titulo_sol">#F6D9A0</color>
+    <color name="cor_subtitulo">#D8CDEE</color>
+    <color name="cor_texto_campo">#FBF7FF</color>
+    <color name="cor_hint">#9A8FB8</color>
+    <color name="cor_linha_campo">#F2C46D</color>
+    <color name="cor_botao">#F2C46D</color>
+    <color name="cor_texto_botao">#1E1730</color>
+    <color name="cor_botao_claro">#3E3160</color>
+    <color name="cor_texto_botao_claro">#F5F1FF</color>
+    <color name="cor_botao_jogo">#3A2E5C</color>
+    <color name="cor_botao_reiniciar">#F2C46D</color>
+    <color name="cor_icone">#F2E3C2</color>
+    <color name="cor_icone_voltar">#F2E3C2</color>
+    <color name="cor_perigo">#FF8A80</color>
+    <color name="cor_texto_placar">#F2E3C2</color>
+    <color name="cor_texto_tempo">#D8CDEE</color>
+</resources>

@@ -40,8 +40,9 @@ class CadastroActivity : AppCompatActivity() {
         binding.btnSairCadastro.setOnClickListener { voltarInicio() }
 
         binding.btnConta.setOnClickListener {
-            // a tela de login ainda vai ser criada
-            Toast.makeText(this, "Tela de login em breve!", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+            finish()
         }
     }
 

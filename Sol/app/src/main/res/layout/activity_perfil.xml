@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cor_fundo"
+    tools:context=".PerfilActivity">
+
+    <!-- Faixa do cabeçalho (mesmo estilo da tela de Avatares) -->
+    <View
+        android:id="@+id/cabecalhoPerfil"
+        android:layout_width="0dp"
+        android:layout_height="170dp"
+        android:background="@color/cor_cabecalho"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tituloPerfil"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="25dp"
+        android:layout_marginTop="35dp"
+        android:fontFamily="@font/coiny"
+        android:text="@string/title_profile"
+        android:textColor="@color/cor_titulo"
+        android:textSize="44sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/subtPerfil"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="30dp"
+        android:fontFamily="@font/coming_soon"
+        android:text="@string/subtitle_profile"
+        android:textColor="@color/cor_subtitulo"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tituloPerfil" />
+
+    <ImageView
+        android:id="@+id/imgAvatarPerfil"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_marginTop="32dp"
+        android:contentDescription="@string/desc_avatar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cabecalhoPerfil"
+        app:srcCompat="@drawable/cadastro" />
+
+    <TextView
+        android:id="@+id/txtNomePerfil"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/coiny"
+        tools:text="Nome"
+        android:textColor="@color/cor_titulo"
+        android:textSize="28sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imgAvatarPerfil" />
+
+    <TextView
+        android:id="@+id/txtEmailPerfil"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/coming_soon"
+        tools:text="email@gmail.com"
+        android:textColor="@color/cor_subtitulo"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtNomePerfil" />
+
+    <Button
+        android:id="@+id/btnEditarDados"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:fontFamily="@font/coming_soon"
+        android:text="@string/button_edit_data"
+        android:textColor="@color/cor_texto_botao"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/cor_botao"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtEmailPerfil" />
+
+    <Button
+        android:id="@+id/btnSairConta"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/coming_soon"
+        android:text="@string/button_logout"
+        android:textColor="@color/cor_texto_botao_claro"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/cor_botao_claro"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnEditarDados" />
+
+    <TextView
+        android:id="@+id/btnExcluirConta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/coiny"
+        android:padding="8dp"
+        android:text="@string/button_delete_account"
+        android:textColor="@color/cor_perigo"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnSairConta" />
+
+    <!-- Voltar (igual ao da tela Jogos) -->
+    <ImageButton
+        android:id="@+id/btnVoltarPerfil"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@color/cor_fundo"
+        android:contentDescription="@string/desc_back"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@android:drawable/ic_menu_revert"
+        app:tint="@color/cor_icone_voltar" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
