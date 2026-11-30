@@ -116,4 +116,72 @@
     <string name="desc_sun">Sun</string>
     <string name="desc_avatar">Avatar</string>
 
+
+    <!-- Crianças (lista, cadastro e detalhes) -->
+    <string name="button_my_children">My children</string>
+    <string name="title_children">My children</string>
+    <string name="subtitle_children">Tap a child to see the details</string>
+    <string name="empty_children">Add the first child!</string>
+    <string name="button_add_child">+ Add child</string>
+    <plurals name="idade_anos">
+        <item quantity="one">%d year old</item>
+        <item quantity="other">%d years old</item>
+    </plurals>
+    <string name="seta_item" translatable="false">›</string>
+
+    <string name="title_new_child">New child</string>
+    <string name="title_edit_child">Edit child</string>
+    <string name="label_choose_avatar">Choose an avatar or a photo</string>
+    <string name="button_gallery">Use a photo from the gallery</string>
+    <string name="label_child_name">Child\'s name:</string>
+    <string name="hint_child_name">Child\'s name</string>
+    <string name="label_child_age">Age:</string>
+    <string name="hint_child_age">Ex: 5</string>
+    <string name="button_save_child">Save</string>
+    <string name="error_invalid_age_title">Invalid age</string>
+    <string name="error_invalid_age_message">Enter an age between 1 and 12</string>
+    <string name="child_saved">Child saved!</string>
+
+    <string name="title_child_details">Child\'s profile</string>
+    <string name="title_family_records">Family records</string>
+    <string name="record_seconds">%1$ds</string>
+    <string name="record_none">Not played yet</string>
+    <string name="record_wins">%1$d wins</string>
+    <string name="button_edit">Edit</string>
+    <string name="button_send_report">Send report</string>
+    <string name="button_delete_child">Delete child</string>
+    <string name="delete_child_title">Delete %1$s?</string>
+    <string name="delete_child_message">This child will be removed from your list.</string>
+    <string name="child_deleted">Child deleted</string>
+    <string name="report_subject">Sol report: %1$s</string>
+    <string name="report_body">Hi! Here is %1$s\'s report on Sol.\n\nName: %1$s\nAge: %2$s\n\nFamily records\nMemory Game: %3$s\nComplete the Sequence: %4$s\nTic-Tac-Toe: %5$s\n\nSent from the Sol app</string>
+    <string name="error_no_email_app">No email app found on this phone</string>
+
+    <string name="desc_child_photo">Child\'s photo</string>
+    <string name="desc_previous_avatar">Previous avatar</string>
+    <string name="desc_next_avatar">Next avatar</string>
+    <string name="desc_decoration">Decorative image</string>
+
+
+    <!-- Nomes dos avatares -->
+    <string name="avatar_musician">Musician</string>
+    <string name="avatar_reporter">Reporter</string>
+    <string name="avatar_pirate">Pirate</string>
+    <string name="avatar_carnival">Carnival</string>
+    <string name="avatar_cheerleader">Cheerleader</string>
+    <string name="avatar_engineer">Engineer</string>
+    <string name="avatar_scientist">Scientist</string>
+    <string name="avatar_gardener">Gardener</string>
+    <string name="avatar_snowman">Snowman</string>
+    <string name="avatar_bowling">Bowling</string>
+    <string name="avatar_detective">Detective</string>
+    <string name="avatar_fan">Fan</string>
+    <string name="avatar_police">Police officer</string>
+    <string name="avatar_witch">Little witch</string>
+    <string name="avatar_wizard">Wizard</string>
+    <string name="avatar_explorer">Explorer</string>
+    <string name="avatar_zombie">Zombie</string>
+    <string name="avatar_chosen">Avatar chosen!</string>
+    <string name="avatar_counter">%1$d / %2$d</string>
+
 </resources>

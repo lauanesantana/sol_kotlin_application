@@ -18,23 +18,23 @@ class AvatarActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAvatarBinding
 
     private val avatares = listOf(
-        Pair(R.drawable.musica, "Músico"),
-        Pair(R.drawable.reporter, "Repórter"),
-        Pair(R.drawable.piratas, "Pirata"),
-        Pair(R.drawable.carnaval, "Carnaval"),
-        Pair(R.drawable.cheerleader, "Líder de torcida"),
-        Pair(R.drawable.engineer, "Engenheiro"),
-        Pair(R.drawable.scientist, "Cientista"),
-        Pair(R.drawable.gardening, "Jardineiro"),
-        Pair(R.drawable.snow, "Boneco de neve"),
-        Pair(R.drawable.bowling, "Boliche"),
-        Pair(R.drawable.detective, "Detetive"),
-        Pair(R.drawable.fan, "Leque"),
-        Pair(R.drawable.police, "Policial"),
-        Pair(R.drawable.witch, "Bruxinha"),
-        Pair(R.drawable.witch2, "Mago"),
-        Pair(R.drawable.jungle, "Explorador"),
-        Pair(R.drawable.zombie, "Zumbi")
+        Pair(R.drawable.musica, R.string.avatar_musician),
+        Pair(R.drawable.reporter, R.string.avatar_reporter),
+        Pair(R.drawable.piratas, R.string.avatar_pirate),
+        Pair(R.drawable.carnaval, R.string.avatar_carnival),
+        Pair(R.drawable.cheerleader, R.string.avatar_cheerleader),
+        Pair(R.drawable.engineer, R.string.avatar_engineer),
+        Pair(R.drawable.scientist, R.string.avatar_scientist),
+        Pair(R.drawable.gardening, R.string.avatar_gardener),
+        Pair(R.drawable.snow, R.string.avatar_snowman),
+        Pair(R.drawable.bowling, R.string.avatar_bowling),
+        Pair(R.drawable.detective, R.string.avatar_detective),
+        Pair(R.drawable.fan, R.string.avatar_fan),
+        Pair(R.drawable.police, R.string.avatar_police),
+        Pair(R.drawable.witch, R.string.avatar_witch),
+        Pair(R.drawable.witch2, R.string.avatar_wizard),
+        Pair(R.drawable.jungle, R.string.avatar_explorer),
+        Pair(R.drawable.zombie, R.string.avatar_zombie)
     )
 
     private var posicao = 0
@@ -76,7 +76,7 @@ class AvatarActivity : AppCompatActivity() {
 
         binding.btnSelecionar.setOnClickListener {
             AvatarAtual.imagem = avatares[posicao].first
-            Toast.makeText(this, "Avatar escolhido!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.avatar_chosen, Toast.LENGTH_SHORT).show()
             voltarInicio()
         }
 
@@ -88,8 +88,8 @@ class AvatarActivity : AppCompatActivity() {
     private fun mostrarAvatar() {
         val (imagem, nome) = avatares[posicao]
         binding.avatarGrande.setImageResource(imagem)
-        binding.nomeAvatar.text = nome
-        binding.contador.text = "${posicao + 1} / ${avatares.size}"
+        binding.nomeAvatar.setText(nome)
+        binding.contador.text = getString(R.string.avatar_counter, posicao + 1, avatares.size)
     }
 
     private fun voltarInicio() {

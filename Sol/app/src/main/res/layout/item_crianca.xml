@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="20dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="6dp">
+
+    <!-- cartão arredondado de cada criança -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardCrianca"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/cor_cabecalho"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp">
+
+            <ImageView
+                android:id="@+id/imgFotoCrianca"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:contentDescription="@string/desc_child_photo"
+                android:scaleType="centerCrop"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:srcCompat="@drawable/piratas" />
+
+            <TextView
+                android:id="@+id/txtNomeCrianca"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="8dp"
+                android:fontFamily="@font/coiny"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="@color/cor_titulo"
+                android:textSize="22sp"
+                app:layout_constraintBottom_toTopOf="@+id/txtIdadeCrianca"
+                app:layout_constraintEnd_toStartOf="@+id/setaCrianca"
+                app:layout_constraintStart_toEndOf="@+id/imgFotoCrianca"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="Maria" />
+
+            <TextView
+                android:id="@+id/txtIdadeCrianca"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/coming_soon"
+                android:textColor="@color/cor_subtitulo"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/txtNomeCrianca"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeCrianca"
+                app:layout_constraintTop_toBottomOf="@+id/txtNomeCrianca"
+                tools:text="5 anos" />
+
+            <!-- setinha mostrando que dá para tocar -->
+            <TextView
+                android:id="@+id/setaCrianca"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/coiny"
+                android:text="@string/seta_item"
+                android:textColor="@color/cor_titulo"
+                android:textSize="34sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

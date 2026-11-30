@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cor_fundo"
+    tools:context=".CadastroCriancaActivity">
+
+    <!-- ScrollView para o teclado não esconder o botão Salvar -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="32dp">
+
+            <ImageButton
+                android:id="@+id/btnFecharCadastroCrianca"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="12dp"
+                android:background="@color/cor_fundo"
+                android:contentDescription="@string/desc_close"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@android:drawable/ic_delete"
+                app:tint="@color/cor_icone" />
+
+            <TextView
+                android:id="@+id/tituloCadastroCrianca"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="32dp"
+                android:layout_marginTop="56dp"
+                android:fontFamily="@font/coiny"
+                android:text="@string/title_new_child"
+                android:textColor="@color/cor_titulo"
+                android:textSize="34sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/lblEscolhaImagem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/coming_soon"
+                android:text="@string/label_choose_avatar"
+                android:textColor="@color/cor_subtitulo"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@+id/tituloCadastroCrianca"
+                app:layout_constraintTop_toBottomOf="@+id/tituloCadastroCrianca" />
+
+            <!-- Prévia da imagem escolhida, com setinhas para trocar o avatar -->
+            <ImageView
+                android:id="@+id/imgPreview"
+                android:layout_width="170dp"
+                android:layout_height="170dp"
+                android:layout_marginTop="20dp"
+                android:contentDescription="@string/desc_child_photo"
+                android:scaleType="centerCrop"
+                app:layout_constraintEnd_toStartOf="@+id/btnAvatarProximo"
+                app:layout_constraintStart_toEndOf="@+id/btnAvatarAnterior"
+                app:layout_constraintTop_toBottomOf="@+id/lblEscolhaImagem"
+                tools:srcCompat="@drawable/musica" />
+
+            <!-- Seta para a esquerda: mesmo ícone da direita, espelhado -->
+            <ImageButton
+                android:id="@+id/btnAvatarAnterior"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="20dp"
+                android:background="@color/cor_fundo"
+                android:contentDescription="@string/desc_previous_avatar"
+                android:rotationY="180"
+                android:scaleType="fitCenter"
+                app:layout_constraintBottom_toBottomOf="@+id/imgPreview"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/imgPreview"
+                app:srcCompat="@android:drawable/ic_media_play"
+                app:tint="@color/cor_icone" />
+
+            <ImageButton
+                android:id="@+id/btnAvatarProximo"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="20dp"
+                android:background="@color/cor_fundo"
+                android:contentDescription="@string/desc_next_avatar"
+                android:scaleType="fitCenter"
+                app:layout_constraintBottom_toBottomOf="@+id/imgPreview"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/imgPreview"
+                app:srcCompat="@android:drawable/ic_media_play"
+                app:tint="@color/cor_icone" />
+
+            <Button
+                android:id="@+id/btnGaleria"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/coming_soon"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="@string/button_gallery"
+                android:textColor="@color/cor_texto_botao_claro"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/cor_botao_claro"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/imgPreview" />
+
+            <!-- Nome -->
+            <TextView
+                android:id="@+id/lblNomeCrianca"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:fontFamily="@font/coiny"
+                android:text="@string/label_child_name"
+                android:textColor="@color/cor_titulo"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeCrianca"
+                app:layout_constraintTop_toBottomOf="@+id/btnGaleria" />
+
+            <EditText
+                android:id="@+id/txtNomeCrianca"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="32dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="32dp"
+                android:backgroundTint="@color/cor_linha_campo"
+                android:fontFamily="@font/coming_soon"
+                android:hint="@string/hint_child_name"
+                android:inputType="textPersonName|textCapWords"
+                android:textColor="@color/cor_texto_campo"
+                android:textColorHint="@color/cor_hint"
+                android:textSize="18sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/lblNomeCrianca" />
+
+            <!-- Idade -->
+            <TextView
+                android:id="@+id/lblIdadeCrianca"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/coiny"
+                android:text="@string/label_child_age"
+                android:textColor="@color/cor_titulo"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeCrianca"
+                app:layout_constraintTop_toBottomOf="@+id/txtNomeCrianca" />
+
+            <EditText
+                android:id="@+id/txtIdadeCrianca"
+                android:layout_width="120dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="@color/cor_linha_campo"
+                android:fontFamily="@font/coming_soon"
+                android:hint="@string/hint_child_age"
+                android:inputType="number"
+                android:maxLength="2"
+                android:textColor="@color/cor_texto_campo"
+                android:textColorHint="@color/cor_hint"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="@+id/txtNomeCrianca"
+                app:layout_constraintTop_toBottomOf="@+id/lblIdadeCrianca" />
+
+            <Button
+                android:id="@+id/btnSalvarCrianca"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:fontFamily="@font/coming_soon"
+                android:paddingStart="36dp"
+                android:paddingEnd="36dp"
+                android:text="@string/button_save_child"
+                android:textColor="@color/cor_texto_botao"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/cor_botao"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtIdadeCrianca" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

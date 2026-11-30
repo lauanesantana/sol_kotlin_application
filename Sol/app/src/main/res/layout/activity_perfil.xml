@@ -47,9 +47,9 @@
 
     <ImageView
         android:id="@+id/imgAvatarPerfil"
-        android:layout_width="160dp"
-        android:layout_height="160dp"
-        android:layout_marginTop="32dp"
+        android:layout_width="130dp"
+        android:layout_height="130dp"
+        android:layout_marginTop="20dp"
         android:contentDescription="@string/desc_avatar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -82,13 +82,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtNomePerfil" />
 
+    <!-- abre a lista de crianças do responsável -->
     <Button
-        android:id="@+id/btnEditarDados"
+        android:id="@+id/btnMinhasCriancas"
         android:layout_width="220dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="24dp"
         android:fontFamily="@font/coming_soon"
-        android:text="@string/button_edit_data"
+        android:text="@string/button_my_children"
         android:textColor="@color/cor_texto_botao"
         android:textSize="18sp"
         android:textStyle="bold"
@@ -98,10 +99,25 @@
         app:layout_constraintTop_toBottomOf="@+id/txtEmailPerfil" />
 
     <Button
+        android:id="@+id/btnEditarDados"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFamily="@font/coming_soon"
+        android:text="@string/button_edit_data"
+        android:textColor="@color/cor_texto_botao_claro"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/cor_botao_claro"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnMinhasCriancas" />
+
+    <Button
         android:id="@+id/btnSairConta"
         android:layout_width="220dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:fontFamily="@font/coming_soon"
         android:text="@string/button_logout"
         android:textColor="@color/cor_texto_botao_claro"

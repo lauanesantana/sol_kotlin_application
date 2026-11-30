@@ -47,6 +47,16 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".ListaCriancasActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DetalheCriancaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CadastroCriancaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".AvatarActivity"
             android:exported="false" />
         <activity

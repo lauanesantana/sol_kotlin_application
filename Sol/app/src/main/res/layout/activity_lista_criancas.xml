@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cor_fundo"
+    tools:context=".ListaCriancasActivity">
+
+    <!-- Cabeçalho (mesmo estilo de Avatares e Perfil) -->
+    <View
+        android:id="@+id/cabecalhoLista"
+        android:layout_width="0dp"
+        android:layout_height="150dp"
+        android:background="@color/cor_cabecalho"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tituloLista"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="25dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="8dp"
+        android:fontFamily="@font/coiny"
+        android:text="@string/title_children"
+        android:textColor="@color/cor_titulo"
+        android:textSize="36sp"
+        app:layout_constraintEnd_toStartOf="@+id/imgCabecalhoLista"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/subtLista"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="28dp"
+        android:fontFamily="@font/coming_soon"
+        android:text="@string/subtitle_children"
+        android:textColor="@color/cor_subtitulo"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tituloLista" />
+
+    <ImageView
+        android:id="@+id/imgCabecalhoLista"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginEnd="20dp"
+        android:contentDescription="@string/desc_decoration"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/musicaicone" />
+
+    <!-- RF01: a lista de crianças -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerCriancas"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintBottom_toTopOf="@+id/btnAdicionarCrianca"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cabecalhoLista"
+        tools:listitem="@layout/item_crianca" />
+
+    <!-- Lista vazia: macaquinho + dica -->
+    <ImageView
+        android:id="@+id/imgVazio"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:contentDescription="@string/desc_decoration"
+        app:layout_constraintBottom_toTopOf="@+id/txtVazio"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cabecalhoLista"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:srcCompat="@drawable/pensamento" />
+
+    <TextView
+        android:id="@+id/txtVazio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/coiny"
+        android:text="@string/empty_children"
+        android:textColor="@color/cor_titulo"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@+id/btnAdicionarCrianca"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imgVazio" />
+
+    <!-- o Group liga/desliga a imagem e o texto da lista vazia juntos -->
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/grupoVazio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:constraint_referenced_ids="imgVazio,txtVazio" />
+
+    <ImageButton
+        android:id="@+id/btnVoltarLista"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="20dp"
+        android:background="@color/cor_fundo"
+        android:contentDescription="@string/desc_back"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@android:drawable/ic_menu_revert"
+        app:tint="@color/cor_icone_voltar" />
+
+    <!-- RF03: botão que abre o cadastro -->
+    <Button
+        android:id="@+id/btnAdicionarCrianca"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="16dp"
+        android:fontFamily="@font/coming_soon"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:text="@string/button_add_child"
+        android:textColor="@color/cor_texto_botao"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/cor_botao"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

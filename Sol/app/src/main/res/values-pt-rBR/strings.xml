@@ -116,4 +116,72 @@
     <string name="desc_sun">Sol</string>
     <string name="desc_avatar">Avatar</string>
 
+
+    <!-- Crianças (lista, cadastro e detalhes) -->
+    <string name="button_my_children">Minhas crianças</string>
+    <string name="title_children">Minhas crianças</string>
+    <string name="subtitle_children">Toque numa criança para ver os detalhes</string>
+    <string name="empty_children">Adicione a primeira criança!</string>
+    <string name="button_add_child">+ Adicionar criança</string>
+    <plurals name="idade_anos">
+        <item quantity="one">%d ano</item>
+        <item quantity="many">%d anos</item>
+        <item quantity="other">%d anos</item>
+    </plurals>
+
+    <string name="title_new_child">Nova criança</string>
+    <string name="title_edit_child">Editar criança</string>
+    <string name="label_choose_avatar">Escolha um avatar ou uma foto</string>
+    <string name="button_gallery">Usar foto da galeria</string>
+    <string name="label_child_name">Nome da criança:</string>
+    <string name="hint_child_name">Nome da criança</string>
+    <string name="label_child_age">Idade:</string>
+    <string name="hint_child_age">Ex: 5</string>
+    <string name="button_save_child">Salvar</string>
+    <string name="error_invalid_age_title">Idade inválida</string>
+    <string name="error_invalid_age_message">Digite uma idade entre 1 e 12</string>
+    <string name="child_saved">Criança salva!</string>
+
+    <string name="title_child_details">Perfil da criança</string>
+    <string name="title_family_records">Recordes da família</string>
+    <string name="record_seconds">%1$ds</string>
+    <string name="record_none">Ainda não jogou</string>
+    <string name="record_wins">%1$d vitórias</string>
+    <string name="button_edit">Editar</string>
+    <string name="button_send_report">Enviar relatório</string>
+    <string name="button_delete_child">Excluir criança</string>
+    <string name="delete_child_title">Excluir %1$s?</string>
+    <string name="delete_child_message">Essa criança será removida da sua lista.</string>
+    <string name="child_deleted">Criança excluída</string>
+    <string name="report_subject">Relatório do Sol: %1$s</string>
+    <string name="report_body">Olá! Aqui está o relatório de %1$s no Sol.\n\nNome: %1$s\nIdade: %2$s\n\nRecordes da família\nJogo da Memória: %3$s\nComplete a sequência: %4$s\nJogo da Velha: %5$s\n\nEnviado pelo app Sol</string>
+    <string name="error_no_email_app">Nenhum app de email encontrado no celular</string>
+
+    <string name="desc_child_photo">Foto da criança</string>
+    <string name="desc_previous_avatar">Avatar anterior</string>
+    <string name="desc_next_avatar">Próximo avatar</string>
+    <string name="desc_decoration">Imagem decorativa</string>
+
+
+    <!-- Nomes dos avatares -->
+    <string name="avatar_musician">Músico</string>
+    <string name="avatar_reporter">Repórter</string>
+    <string name="avatar_pirate">Pirata</string>
+    <string name="avatar_carnival">Carnaval</string>
+    <string name="avatar_cheerleader">Líder de torcida</string>
+    <string name="avatar_engineer">Engenheiro</string>
+    <string name="avatar_scientist">Cientista</string>
+    <string name="avatar_gardener">Jardineiro</string>
+    <string name="avatar_snowman">Boneco de neve</string>
+    <string name="avatar_bowling">Boliche</string>
+    <string name="avatar_detective">Detetive</string>
+    <string name="avatar_fan">Leque</string>
+    <string name="avatar_police">Policial</string>
+    <string name="avatar_witch">Bruxinha</string>
+    <string name="avatar_wizard">Mago</string>
+    <string name="avatar_explorer">Explorador</string>
+    <string name="avatar_zombie">Zumbi</string>
+    <string name="avatar_chosen">Avatar escolhido!</string>
+    <string name="avatar_counter">%1$d / %2$d</string>
+
 </resources>

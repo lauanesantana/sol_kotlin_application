@@ -1,5 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.Sol" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- As cores vêm do colors.xml (claro) e do values-night/colors.xml (escuro) -->
         <item name="colorPrimary">@color/cor_botao</item>

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cor_fundo"
+    tools:context=".DetalheCriancaActivity">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="16dp">
+
+            <!-- Cabeçalho -->
+            <View
+                android:id="@+id/cabecalhoDetalhe"
+                android:layout_width="0dp"
+                android:layout_height="130dp"
+                android:background="@color/cor_cabecalho"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tituloDetalhe"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="25dp"
+                android:layout_marginEnd="8dp"
+                android:fontFamily="@font/coiny"
+                android:text="@string/title_child_details"
+                android:textColor="@color/cor_titulo"
+                android:textSize="30sp"
+                app:layout_constraintBottom_toBottomOf="@+id/cabecalhoDetalhe"
+                app:layout_constraintEnd_toStartOf="@+id/imgCabecalhoDetalhe"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/cabecalhoDetalhe" />
+
+            <ImageView
+                android:id="@+id/imgCabecalhoDetalhe"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_marginEnd="20dp"
+                android:contentDescription="@string/desc_decoration"
+                app:layout_constraintBottom_toBottomOf="@+id/cabecalhoDetalhe"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/cabecalhoDetalhe"
+                app:srcCompat="@drawable/relatorio" />
+
+            <!-- Foto ou avatar da criança -->
+            <ImageView
+                android:id="@+id/imgFotoDetalhe"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_marginTop="20dp"
+                android:contentDescription="@string/desc_child_photo"
+                android:scaleType="centerCrop"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cabecalhoDetalhe"
+                tools:srcCompat="@drawable/piratas" />
+
+            <TextView
+                android:id="@+id/txtNomeDetalhe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/coiny"
+                android:textColor="@color/cor_titulo"
+                android:textSize="30sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/imgFotoDetalhe"
+                tools:text="Maria" />
+
+            <TextView
+                android:id="@+id/txtIdadeDetalhe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/coming_soon"
+                android:textColor="@color/cor_subtitulo"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtNomeDetalhe"
+                tools:text="5 anos" />
+
+            <!-- Cartão com os recordes -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardRecordes"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="28dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="28dp"
+                app:cardBackgroundColor="@color/cor_cabecalho"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtIdadeDetalhe">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tituloRecordes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/coiny"
+                        android:text="@string/title_family_records"
+                        android:textColor="@color/cor_titulo"
+                        android:textSize="18sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/lblMemoriaDetalhe"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/coming_soon"
+                        android:text="@string/button_memory_game"
+                        android:textColor="@color/cor_subtitulo"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tituloRecordes" />
+
+                    <TextView
+                        android:id="@+id/valorMemoria"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/coming_soon"
+                        android:textColor="@color/cor_titulo"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="@+id/lblMemoriaDetalhe"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/lblMemoriaDetalhe"
+                        tools:text="42s" />
+
+                    <TextView
+                        android:id="@+id/lblSequenciaDetalhe"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/coming_soon"
+                        android:text="@string/button_sequence"
+                        android:textColor="@color/cor_subtitulo"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/lblMemoriaDetalhe" />
+
+                    <TextView
+                        android:id="@+id/valorSequencia"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/coming_soon"
+                        android:textColor="@color/cor_titulo"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="@+id/lblSequenciaDetalhe"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/lblSequenciaDetalhe"
+                        tools:text="30s" />
+
+                    <TextView
+                        android:id="@+id/lblVelhaDetalhe"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/coming_soon"
+                        android:text="@string/button_tic_tac_toe"
+                        android:textColor="@color/cor_subtitulo"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/lblSequenciaDetalhe" />
+
+                    <TextView
+                        android:id="@+id/valorVelha"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/coming_soon"
+                        android:textColor="@color/cor_titulo"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="@+id/lblVelhaDetalhe"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/lblVelhaDetalhe"
+                        tools:text="3 vitórias" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <Button
+                android:id="@+id/btnEditarCrianca"
+                android:layout_width="230dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:fontFamily="@font/coming_soon"
+                android:text="@string/button_edit"
+                android:textColor="@color/cor_texto_botao"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/cor_botao"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardRecordes" />
+
+            <!-- RF02: abre o app de email -->
+            <Button
+                android:id="@+id/btnEnviarRelatorio"
+                android:layout_width="230dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/coming_soon"
+                android:text="@string/button_send_report"
+                android:textColor="@color/cor_texto_botao_claro"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/cor_botao_claro"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnEditarCrianca" />
+
+            <TextView
+                android:id="@+id/btnExcluirCrianca"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/coiny"
+                android:padding="8dp"
+                android:text="@string/button_delete_child"
+                android:textColor="@color/cor_perigo"
+                android:textSize="16sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnEnviarRelatorio" />
+
+            <ImageButton
+                android:id="@+id/btnVoltarDetalhe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/cor_fundo"
+                android:contentDescription="@string/desc_back"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnExcluirCrianca"
+                app:srcCompat="@android:drawable/ic_menu_revert"
+                app:tint="@color/cor_icone_voltar" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

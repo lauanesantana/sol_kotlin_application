@@ -42,6 +42,11 @@ class PerfilActivity : AppCompatActivity() {
             binding.imgAvatarPerfil.setImageResource(avatarEscolhido)
         }
 
+        binding.btnMinhasCriancas.setOnClickListener {
+            val intent = Intent(this, ListaCriancasActivity::class.java)
+            startActivity(intent)
+        }
+
         binding.btnEditarDados.setOnClickListener {
             val intent = Intent(this, EditarActivity::class.java)
             startActivity(intent)
@@ -120,6 +125,9 @@ class PerfilActivity : AppCompatActivity() {
             banco.memoriaDAO().excluir(u.id)
             banco.sequenciaDAO().excluir(u.id)
             banco.velhaDAO().excluir(u.id)
+
+            // apaga também as crianças cadastradas por esse responsável
+            banco.criancaDAO().excluirTodas(u.id)
 
             // apaga o usuário e desloga
             banco.usuarioDAO().delete(u)

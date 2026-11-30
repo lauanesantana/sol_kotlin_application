@@ -5,7 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [Usuario::class, Logado::class, Memoria::class, Sequencia::class, Velha::class], version = 2)
+@Database(entities = [Usuario::class, Logado::class, Memoria::class, Sequencia::class, Velha::class, Crianca::class], version = 3)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun usuarioDAO(): UsuarioDAO
@@ -13,6 +13,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun memoriaDAO(): MemoriaDAO
     abstract fun sequenciaDAO(): SequenciaDAO
     abstract fun velhaDAO(): VelhaDAO
+    abstract fun criancaDAO(): CriancaDAO
 
     companion object{
         @Volatile
