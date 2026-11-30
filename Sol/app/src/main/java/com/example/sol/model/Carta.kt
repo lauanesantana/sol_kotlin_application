@@ -1,6 +1,4 @@
-package com.example.sol
-
-import androidx.core.app.ActivityCompat
+package com.example.sol.model
 
 //aqui guardamos informações e o status de uma carta
 data class Carta(

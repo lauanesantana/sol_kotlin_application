@@ -1,14 +1,14 @@
-package com.example.sol
+package com.example.sol.ui
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.sol.R
 import com.example.sol.data.AppDatabase
 import com.example.sol.databinding.ActivityMainBinding
 import kotlinx.coroutines.Dispatchers

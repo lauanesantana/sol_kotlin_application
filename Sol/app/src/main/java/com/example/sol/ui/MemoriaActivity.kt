@@ -1,17 +1,20 @@
-package com.example.sol
+package com.example.sol.ui
 
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
+import com.example.sol.model.Carta
+import com.example.sol.adapter.CartaAdapter
+import com.example.sol.model.FaseConfig
+import com.example.sol.R
 import com.example.sol.data.AppDatabase
 import com.example.sol.data.Memoria
 import com.example.sol.databinding.ActivityMemoriaBinding
+import com.example.sol.model.getConfigFase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -62,8 +65,8 @@ class MemoriaActivity : AppCompatActivity() {
 
             val tamanho = minOf(largura, altura) - margem * 2
 
-            adapter = CartaAdapter(cartas, minOf(tamanho, maximo)) {
-                    posicao -> aoClicarCarta(posicao)
+            adapter = CartaAdapter(cartas, minOf(tamanho, maximo)) { posicao ->
+                aoClicarCarta(posicao)
             }
             binding.recyclerCartas.adapter = adapter
         }

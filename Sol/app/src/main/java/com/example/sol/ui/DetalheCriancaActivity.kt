@@ -1,4 +1,4 @@
-package com.example.sol
+package com.example.sol.ui
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.sol.R
 import com.example.sol.data.AppDatabase
 import com.example.sol.data.Crianca
 import com.example.sol.databinding.ActivityDetalheCriancaBinding
@@ -108,8 +109,10 @@ DetalheCriancaActivity : AppCompatActivity() {
                 binding.txtIdadeDetalhe.text = resources.getQuantityString(R.plurals.idade_anos, c.idade, c.idade)
 
                 // tempo 0 quer dizer que ainda não jogou
-                textoMemoria = if (memoria > 0) getString(R.string.record_seconds, memoria) else getString(R.string.record_none)
-                textoSequencia = if (sequencia > 0) getString(R.string.record_seconds, sequencia) else getString(R.string.record_none)
+                textoMemoria = if (memoria > 0) getString(R.string.record_seconds, memoria) else getString(
+                    R.string.record_none)
+                textoSequencia = if (sequencia > 0) getString(R.string.record_seconds, sequencia) else getString(
+                    R.string.record_none)
                 textoVelha = getString(R.string.record_wins, vitorias)
 
                 binding.valorMemoria.text = textoMemoria

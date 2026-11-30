@@ -1,20 +1,17 @@
-package com.example.sol
+package com.example.sol.ui
 
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.sol.R
 import com.example.sol.data.AppDatabase
 import com.example.sol.data.Logado
 import com.example.sol.data.Usuario
-import com.example.sol.data.UsuarioDAO
 import com.example.sol.databinding.ActivityCadastroBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

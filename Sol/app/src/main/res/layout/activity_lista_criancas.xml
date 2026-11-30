@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/cor_fundo"
-    tools:context=".ListaCriancasActivity">
+    tools:context=".ui.ListaCriancasActivity">
 
     <!-- Cabeçalho (mesmo estilo de Avatares e Perfil) -->
     <View

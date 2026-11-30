@@ -1,4 +1,6 @@
-package com.example.sol
+package com.example.sol.model
+
+import com.example.sol.R
 
 //aqui criamos um ficha para guardar informações sobre uma fase
 data class FaseConfig(

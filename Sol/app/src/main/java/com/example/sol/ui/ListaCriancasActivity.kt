@@ -1,4 +1,4 @@
-package com.example.sol
+package com.example.sol.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.sol.adapter.CriancaAdapter
 import com.example.sol.data.AppDatabase
 import com.example.sol.data.Crianca
 import com.example.sol.databinding.ActivityListaCriancasBinding

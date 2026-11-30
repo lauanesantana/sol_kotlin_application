@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Sol">
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -22,45 +22,45 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".JogosActivity"
+            android:name=".ui.JogosActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".MemoriaActivity"
+            android:name=".ui.MemoriaActivity"
             android:exported="false" />
         <activity
-            android:name=".VelhaActivity"
+            android:name=".ui.VelhaActivity"
             android:exported="false" />
         <activity
-            android:name=".CadastroActivity"
+            android:name=".ui.CadastroActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".LoginActivity"
+            android:name=".ui.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".PerfilActivity"
+            android:name=".ui.PerfilActivity"
             android:exported="false" />
         <activity
-            android:name=".EditarActivity"
+            android:name=".ui.EditarActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ListaCriancasActivity"
+            android:name=".ui.ListaCriancasActivity"
             android:exported="false" />
         <activity
-            android:name=".DetalheCriancaActivity"
+            android:name=".ui.DetalheCriancaActivity"
             android:exported="false" />
         <activity
-            android:name=".CadastroCriancaActivity"
+            android:name=".ui.CadastroCriancaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".AvatarActivity"
+            android:name=".ui.AvatarActivity"
             android:exported="false" />
         <activity
-            android:name=".SequenciaActivity"
+            android:name=".ui.SequenciaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

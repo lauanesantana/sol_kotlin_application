@@ -1,4 +1,4 @@
-package com.example.sol
+package com.example.sol.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.sol.R
 import com.example.sol.databinding.ActivityAvatarBinding
 
 //Atenção: ainda estamos sem banco de dados associado

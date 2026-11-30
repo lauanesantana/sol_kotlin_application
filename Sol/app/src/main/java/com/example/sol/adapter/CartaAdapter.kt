@@ -1,8 +1,10 @@
-package com.example.sol
+package com.example.sol.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.example.sol.model.Carta
+import com.example.sol.R
 import com.example.sol.databinding.ItemCartaBinding
 
 //o Adapter pega casa Carta e preenche o molde item_carta.xml

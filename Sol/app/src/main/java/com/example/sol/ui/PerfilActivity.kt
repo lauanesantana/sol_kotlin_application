@@ -1,4 +1,4 @@
-package com.example.sol
+package com.example.sol.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.sol.R
 import com.example.sol.data.AppDatabase
 import com.example.sol.data.Usuario
 import com.example.sol.databinding.ActivityPerfilBinding

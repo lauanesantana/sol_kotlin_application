@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/cor_fundo"
     android:id="@+id/main"
-    tools:context=".VelhaActivity">
+    tools:context=".ui.VelhaActivity">
 
     <TextView
         android:id="@+id/textView3"

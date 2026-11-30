@@ -1,9 +1,10 @@
-package com.example.sol
+package com.example.sol.adapter
 
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.example.sol.R
 import com.example.sol.data.Crianca
 import com.example.sol.databinding.ItemCriancaBinding
 
